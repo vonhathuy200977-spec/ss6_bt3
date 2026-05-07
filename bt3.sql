@@ -1,0 +1,31 @@
+create database ss06_bt3;
+use ss06_bt3;
+
+CREATE TABLE bookings (
+    booking_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    status VARCHAR(20) NOT NULL, -- CONFIRMED / CANCELLED / PENDING
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO bookings (user_id, status) VALUES
+(1,'CANCELLED'), (1,'CANCELLED'), (1,'CANCELLED'),
+(1,'CANCELLED'), (1,'CANCELLED'), (1,'CANCELLED'),
+(1,'CONFIRMED'), (1,'CONFIRMED'), (1,'PENDING'), (1,'PENDING'),
+(2,'CANCELLED'), (2,'CANCELLED'), (2,'CONFIRMED'),
+(3,'CANCELLED'), (3,'CANCELLED'), (3,'CONFIRMED'),
+(3,'CONFIRMED'), (3,'CONFIRMED'), (3,'CONFIRMED'),
+(3,'CONFIRMED'), (3,'CONFIRMED'), (3,'CONFIRMED'), (3,'CONFIRMED'),
+(4,'CANCELLED'), (4,'CANCELLED'), (4,'CANCELLED'),
+(4,'CANCELLED'), (4,'CANCELLED'), (4,'CANCELLED'),
+(4,'CANCELLED'), (4,'CONFIRMED'), (4,'CONFIRMED'), (4,'CONFIRMED');
+
+SELECT 
+    user_id,
+    COUNT(*) AS total_orders,
+    SUM(status = 'CANCELLED') AS cancelled_orders
+FROM bookings
+GROUP BY user_id
+HAVING 
+    COUNT(*) >= 10
+    AND SUM(status = 'CANCELLED') > 5;
